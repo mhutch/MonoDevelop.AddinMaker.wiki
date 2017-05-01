@@ -1,0 +1,1 @@
+MonoDevelop.AddinMaker is an extension for Visual Studio for Mac and MonoDevelop that assists the creation and development of extensions for those IDEs.
