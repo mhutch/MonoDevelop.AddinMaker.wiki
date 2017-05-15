@@ -1,0 +1,58 @@
+The MSBuild targets in the MonoDevelop.Addins NuGet facilitate building extension packages. All extension projects should reference this NuGet. It handles referencing extension packages and their assemblies, generating manifests, and packing extensions into `mpack` packages.
+
+The NuGet adds the following MSBuild items, properties and targets:
+
+## Items
+
+### AddinReference
+
+Adds a dependency on another extension package. The MonoDevelop.Core and MonoDevelop.Ide extension packages are referenced by default. The dependency will be merged into the extension package manifest at build time, and all of the dependency's assemblies will be referenced implicitly.
+
+Optional metadata:
+
+* `Version`: overrides the version that is used for the dependency declaration in the manifest. Does not affect what version is used at build time, so be aware that this may cause runtime errors if there are ABI changes.
+
+### AddinFile
+
+A  file to be included in the extension. It will be automatically copied to the output directory and included in the `<Runtime>` section of the manifest.
+
+Optional metadata:
+
+* `Link`: overrides the relative output path
+
+## Core Properties
+
+### IsAddin
+
+Whether the project is an extension package. It defaults to `true`, but may be set to `false` to build libraries that are not extension packages but can still reference extension assemblies via extension references.
+
+
+### MDProfileVersion
+
+Used to locate the user's global addin registry in order to resolve extension packages references. The addin registry is installed into versioned directories that changes on major versions. The default value is `7.0`.
+
+### MDProfilePath
+
+Causes extension packages to be resolved from a profile installed in this directory instead of the user's global addin registry. May also be set using the environment variable `MONODEVELOP_TEST_PROFILE`.
+
+### MDBinDir
+
+The `bin` directory of the IDE installation against which to build this extension package. If not set, it will be determined automatically from the system-wide installation.
+
+### MDConfigDir
+
+The configuration directory that contains the `addins-setup.config`. If not set, it will be determined from `MDProfileVersion` and `MDProfilePath`.
+
+### MDAddinsDir
+
+The extension package installation directory. If not set, it will be determined from `MDProfileVersion` and `MDProfilePath`.
+
+## Targets
+
+### InstallAddin
+
+It is recommended that the $(InstallAddin) property is used instead.
+
+### PackageAddin
+
+It is recommended that the $(CreatePackage) property is used instead.
