@@ -26,7 +26,7 @@ Optional metadata:
 
 ### IsAddin
 
-Whether the project is an extension package. It defaults to `true`, but may be set to `false` to build libraries that are not extension packages but can still reference extension assemblies via extension references.
+Whether the project is an extension package. It defaults to `true`, but may be set to `false` to build libraries that are not extension packages but can still reference extension assemblies via extension references. It is set automatically by the project templates.
 
 ### CreatePackage
 
