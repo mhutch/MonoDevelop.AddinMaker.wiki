@@ -8,7 +8,7 @@ It adds the following MSBuild items, properties and targets to extension project
 
 ### AddinReference
 
-Adds a dependency on another extension package. The MonoDevelop.Core and MonoDevelop.Ide extension packages are referenced by default. The dependency will be merged into the extension package manifest at build time, and all of the dependency's assemblies will be referenced implicitly.
+Adds a dependency on another extension package. The `MonoDevelop.Core` and `MonoDevelop.Ide` extension packages are referenced by default. The dependency will be merged into the extension package manifest at build time, and all of the dependency's assemblies will be referenced implicitly.
 
 Optional metadata:
 
