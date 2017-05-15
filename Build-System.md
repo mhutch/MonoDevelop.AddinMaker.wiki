@@ -69,3 +69,9 @@ It is recommended that the `$(InstallAddin)` property is used instead.
 Builds a `.mpack` package for the extension package.
 
 It is recommended that the `$(CreatePackage)` property is used instead.
+
+## Manifest Generation
+
+The build targets automatically generate an extension package manifest called `_Manifest.addin.xml` in the intermediate output directory and embed it in the extension assembly.
+
+This generated manifest contains a `<Runtime>` section with `<Import>` elements for all local copied assembly references and `AddinFile` items. It also contains a `<Dependencies>` section with `<Dependency>` elements for each of the `AddinReference` items.
