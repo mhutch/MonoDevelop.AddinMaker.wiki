@@ -60,8 +60,12 @@ The extension package installation directory. If not set, it will be determined 
 
 ### InstallAddin
 
-It is recommended that the $(InstallAddin) property is used instead.
+Builds a `.mpack` package for the extension package and installs it.
+
+It is recommended that the `$(InstallAddin)` property is used instead.
 
 ### PackageAddin
 
-It is recommended that the $(CreatePackage) property is used instead.
+Builds a `.mpack` package for the extension package.
+
+It is recommended that the `$(CreatePackage)` property is used instead.
