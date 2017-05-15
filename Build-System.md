@@ -1,6 +1,8 @@
-The MSBuild targets in the [MonoDevelop.Addins](https://www.nuget.org/packages/MonoDevelop.Addins) NuGet facilitate building extension packages. All extension projects should reference this NuGet. It handles referencing extension packages and their assemblies, generating manifests, and packing extensions into `mpack` packages.
+The MSBuild targets in the [MonoDevelop.Addins](https://www.nuget.org/packages/MonoDevelop.Addins) NuGet facilitate building extension packages. All extension projects should reference this NuGet.
 
-The NuGet adds the following MSBuild items, properties and targets:
+The NuGet handles the mechanics of referencing extension packages and their assemblies, generating extension manifests, and packing extensions into `mpack` packages.
+
+It adds the following MSBuild items, properties and targets to extension projects:
 
 ## Items
 
