@@ -26,13 +26,17 @@ Optional metadata:
 
 Whether the project is an extension package. It defaults to `true`, but may be set to `false` to build libraries that are not extension packages but can still reference extension assemblies via extension references.
 
-### InstallAddin
-
-If this is `true`, the extension package will be installed. This is intended to be passed as a commandline argument to MSBuild and should not be set in the project file.
-
 ### CreatePackage
 
-If this is `true`, the extension package will be compiled into a `.mpack` package that can be published and shared with others. This is not intended to be used during development but rather be passed as a commandline argument to MSBuild or set in a release configuration.
+If this is `true`, the extension package will be compiled at build time into a `.mpack` package that can be published and shared with others. This is not intended to be used during development but rather be passed as a commandline argument to MSBuild or set in a release configuration.
+
+### InstallAddin
+
+If this is `true`, the extension package will be installed at build time. This is intended to be passed as a commandline argument to MSBuild and should not be set in the project file.
+
+### RunTests
+
+If this is `true`, then test projects will be run at build time using the MonoDevelop test runner.
 
 ## Advanced Properties
 
@@ -69,6 +73,12 @@ It is recommended that the `$(InstallAddin)` property is used instead.
 Builds a `.mpack` package for the extension package.
 
 It is recommended that the `$(CreatePackage)` property is used instead.
+
+### RunTests
+
+Runs test projects using the MonoDevelop test runner.
+
+It is recommended that the `$(RunTests)` property is used instead.
 
 ## Manifest Generation
 
