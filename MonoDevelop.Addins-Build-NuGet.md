@@ -26,6 +26,15 @@ Optional metadata:
 
 Whether the project is an extension package. It defaults to `true`, but may be set to `false` to build libraries that are not extension packages but can still reference extension assemblies via extension references.
 
+### InstallAddin
+
+If this is `true`, the extension package will be installed. This is intended to be passed as a commandline argument to MSBuild and should not be set in the project file.
+
+### CreatePackage
+
+If this is `true`, the extension package will be compiled into a `.mpack` package that can be published and shared with others. This is not intended to be used during development but rather be passed as a commandline argument to MSBuild or set in a release configuration.
+
+## Advanced Properties
 
 ### MDProfileVersion
 
