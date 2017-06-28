@@ -62,6 +62,12 @@ The configuration directory that contains the `addins-setup.config`. If not set,
 
 The extension package installation directory. If not set, it will be determined from `MDProfileVersion` and `MDProfilePath`.
 
+### MDCoreVersionOverride
+
+Changes the version of MonoDevelop that the extension depends on. This can be used, for example, to depend on version 7.0 while building against version 7.1. Beware that if you do this you are responsible for checking ABI compatibility.
+
+This affects all referenced extensions that have the same version as their MonoDevelop.Core dependency.
+
 ## Targets
 
 ### InstallAddin
