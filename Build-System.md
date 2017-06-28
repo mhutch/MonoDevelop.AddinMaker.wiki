@@ -64,9 +64,9 @@ The extension package installation directory. If not set, it will be determined 
 
 ### MDCoreVersionOverride
 
-Changes the version of MonoDevelop that the extension depends on. This can be used, for example, to create an extension package that depends on version 7.0 while actually building against version 7.1. Beware that if you do this you are responsible for verifying ABI compatibility.
+Changes the version of MonoDevelop that the extension depends on. This can be used, for example, to create an extension package that depends on version 7.0 while actually building against version 7.1. This does not affect which version is used at build time, so be aware that you are responsible for verifying ABI compatibility with the older version.
 
-This affects all referenced extensions that have the same version as their MonoDevelop.Core dependency.
+This affects all extension references where the resolved extension has the same version as its MonoDevelop.Core dependency.
 
 ## Targets
 
