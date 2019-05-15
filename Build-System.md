@@ -56,7 +56,7 @@ Causes extension packages to be resolved from a profile installed in this direct
 
 The `bin` directory of the IDE installation against which to build this extension package. If not set, it will be determined automatically from the system-wide installation.
 
-## MDAppDir
+### MDAppDir
 
 A convenience property for Macs. If this is set to a VS/MD `.app` path then `MDBinDir` will be set to the `bin` path within that app.
 
