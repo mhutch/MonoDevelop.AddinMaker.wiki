@@ -44,7 +44,9 @@ If this is `true`, then test projects will be run at build time using the MonoDe
 
 ### MDProfileVersion
 
-Used to locate the user's global addin registry in order to resolve extension packages references. The addin registry is installed into versioned directories that changes on major versions. The default value is `7.0`.
+Used to locate the user's global addin registry in order to resolve extension packages references. The addin registry is installed into versioned directories that changes on major versions.
+
+This value is now determined automatically from the target MD binaries. If an explicit value is provided, it will be checked against the detected value, and an error will be emitted if they do not match.
 
 ### MDProfilePath
 
@@ -53,6 +55,10 @@ Causes extension packages to be resolved from a profile installed in this direct
 ### MDBinDir
 
 The `bin` directory of the IDE installation against which to build this extension package. If not set, it will be determined automatically from the system-wide installation.
+
+## MDAppDir
+
+A convenience property for Macs. If this is set to a VS/MD `.app` path then `MDBinDir` will be set to the `bin` path within that app.
 
 ### MDConfigDir
 
